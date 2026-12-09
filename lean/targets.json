@@ -24,6 +24,30 @@
           "value": "若这四个围长为 14 的底图中有一个能作出所求接点分配，就能构造一个 13,950 个顶点的三正则图，其中没有长度为 4、8、16、32 或 64 的圈，从而得到 $f(6)\\le 13{,}950$。否证则可排除这四个指定底图上的构造。"
         }
       },
+      "review": {
+        "boundary_cases": "The involution is its own reverse label. The other two labels exchange at the opposite endpoint. All local swaps of v and w are admitted. Trivial and repeated-vertex walks are excluded by IsCycle, and cycles of other lengths impose no restriction.",
+        "correspondence": {
+          "conclusion": "There exists one allowed multiplier with one compatible choice of assignments for all base vertices such that every simple cycle in the resulting graph has length different from 64.",
+          "correspondence": "Map an affine pair to its translation and scalar components, label the three right steps by 0, 1 and 2, and map the two H₇ copies and new vertex to 0–6, 7–13 and 14. Conjugating each attachment bijection by those labelings gives the Lean witness and recovers the frozen witness in reverse. Within-copy and external adjacencies agree in both directions, so the bijection on replacement vertices preserves closed simple walks and their lengths.",
+          "definitions": "The affine group is the semidirect product of translations by units acting by multiplication. Right Cayley steps use the involution, the chosen generator and its inverse. The gadget uses two disjoint copies of H₇, a new vertex, and three edges connecting them. Each base edge connects the chosen attachments in its two endpoint copies.",
+          "hypotheses": "The modulus is 31 and the multiplier belongs to {11,17,22,24}. At each vertex, the chosen incident label maps to port u under a bijection from local labels to the three ports.",
+          "reviewer": "site-review-Dq5psda8veXExIYlZknJN2l6t122XsHUR9OUn_KUSjM",
+          "scope": "The registration covers the four labelled bases in the frozen statement. Garcia's closing paragraph identifies the 930-vertex case by order, and the deposit's exact 930-vertex graph was not identified from the archived PDF. Other multipliers, other primes and the unrestricted Erdős–Gyárfás conjecture lie outside this registration.",
+          "source_statement": "Garcia, arXiv:2609.04686v1, §5, page 7, closing paragraph on the 930-vertex AGL(1,31) orientation search. Page 6 specifies the 64-cycle condition. The frozen manuscript specifies the four normalized multipliers from the TrureTuring dossier."
+        },
+        "dependencies": "Garcia's §3, Definition 3.1 and the gadget paragraph on page 4 give the replacement rule and edges. §5, pages 6–7, supplies the avoidance condition and provenance. Appendix A, page 8, justifies the symmetry of v and w. The TrureTuring dossier supplies the four multipliers.",
+        "domains": "Units and translations of ZMod 31, natural multipliers restricted to a four-element set, the three incident labels and ports, fifteen gadget vertices per base vertex, and finite closed walks in the resulting simple graph.",
+        "evidence": {
+          "audit_sha256": "d7c073a13458e4c3ec6330e11e629141a2681eff3be9e0d1b63f879eb203db45",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d59458c7d64d140d1038ebe6ba7fa979c212a0c2ab8aba37b49ae0e6be26fdb1"
+        },
+        "nonvacuity": "Each allowed base is cubic on 930 vertices. The identity port permutation at every vertex with sigma equal to label zero gives a compatible assignment before imposing the cycle condition.",
+        "preparer": "site-publication-41db41264cd2d69698144210e32b22a65c07e393",
+        "reviewer": "site-review-Dq5psda8veXExIYlZknJN2l6t122XsHUR9OUn_KUSjM",
+        "source_sha256": "86fabaf587d0580fb3d54cad2a7acc7d0256ff10b7f3b3012abd2778fbd2d7df",
+        "target_digest": "f3c9078c4e752038645e37b000238ee818f3300d77607dd45a47a84ad1576352"
+      },
       "source": {
         "authors": [
           "Daniel Garcia"
@@ -34,7 +58,7 @@
         "revision": "41db41264cd2d69698144210e32b22a65c07e393",
         "sha256": "86fabaf587d0580fb3d54cad2a7acc7d0256ff10b7f3b3012abd2778fbd2d7df"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f3c9078c4e752038645e37b000238ee818f3300d77607dd45a47a84ad1576352"
     }
   }
