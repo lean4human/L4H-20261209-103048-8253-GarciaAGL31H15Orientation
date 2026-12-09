@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $V=\\operatorname{AGL}(1,31)=(\\mathbb Z/31\\mathbb Z)^\\times\\times\\mathbb Z/31\\mathbb Z$ with multiplication $(x,y)(z,w)=(xz,xw+y)$.",
+      "id": "affine-group",
+      "lean_fragment": "abbrev GarciaAGL31Affine (p : ℕ) := SemidirectProduct (Multiplicative (ZMod p)) ((ZMod p)ˣ) garciaAGL31ScalarAction",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $a\\in\\{11,17,22,24\\}$ let $t=(-1,0)$, $g_a=(a,1)$ and $S_a=\\{t,g_a,g_a^{-1}\\}$. Let $B_a$ be the simple undirected Cayley graph on $V$ with edges joining $x$ to $xs$ for $s\\in S_a$.",
+      "id": "four-right-cayley-bases",
+      "lean_fragment": "∃ a : ℕ, a ∈ ({11, 17, 22, 24} : Finset ℕ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each $x\\in V$ choose a distinguished label $\\sigma(x)\\in S_a$ and a bijection $\\tau_x:S_a\\to\\{u,v,w\\}$ with $\\tau_x(\\sigma(x))=u$.",
+      "id": "local-attachments",
+      "lean_fragment": "∃ sigma : GarciaAGL31Affine 31 → Fin 3, ∃ tau : GarciaAGL31Affine 31 → (Fin 3 ≃ Fin 3),\n    (∀ v, tau v (sigma v) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The gadget $H_7$ has vertices $u,v,w,a,b,c,d$ and edges $va,ab,bw,cv,wd,ac,cu,ud,db$, where a pair of letters denotes an undirected edge.",
+      "id": "h7-edges",
+      "lean_fragment": "[(1, 3), (3, 4), (4, 2), (5, 1), (2, 6), (3, 5), (5, 0), (0, 6), (6, 4)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form $H_{15}$ from two copies $A,B$ of $H_7$ and a new vertex $z$ by adding the three edges $v_Av_B,w_Az,zw_B$. Its attachment vertices $(u,v,w)$ are $(z,u_B,u_A)$.",
+      "id": "h15-edges-and-ports",
+      "lean_fragment": "garciaAGL31H7Edges ++ garciaAGL31H7Edges.map (fun e => (e.1 + 7, e.2 + 7)) ++\n    [(1, 8), (2, 14), (14, 9)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Replace $x$ by a disjoint copy of $H_{15}$. For each base edge from $x$ to $xs$, join attachment $\\tau_x(s)$ in the copy at $x$ to attachment $\\tau_{xs}(s^{-1})$ in the copy at $xs$.",
+      "id": "literal-replacement",
+      "lean_fragment": "SimpleGraph.fromRel (fun x y =>\n    (x.1 = y.1 ∧ garciaAGL31H15.Adj x.2 y.2) ∨\n    ((garciaAGL31Base a).Adj x.1 y.1 ∧ ∃ j : Fin 3,\n      y.1 = x.1 * garciaAGL31Generator a j ∧ x.2 = garciaAGL31Port (tau x.1 j) ∧\n      y.2 = garciaAGL31Port (tau y.1 (garciaAGL31InverseType j)) ∧\n      x.1 = y.1 * garciaAGL31Generator a (garciaAGL31InverseType j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there an $a\\in\\{11,17,22,24\\}$ and a choice of $\\sigma$ and $(\\tau_x)_{x\\in V}$ for which the resulting graph contains no simple cycle of length exactly $64$?",
+      "id": "exact-64-cycle-avoidance",
+      "lean_fragment": "∀ v : GarciaAGL31Affine 31 × Fin 15, ∀ p : (garciaAGL31Replacement a tau).Walk v v,\n      p.IsCycle → p.length ≠ 64",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-41db41264cd2d69698144210e32b22a65c07e393",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for one of the four explicitly normalized bases and a full attachment assignment whose literal H₁₅ replacement has no simple cycle of length 64.",
+      "credit": "Daniel Garcia poses the orientation problem in arXiv:2609.04686v1, §5, page 7, and describes the gadget used by Geoffrey Exoo in §3. TrureTuring specifies the four multipliers and gives the separate Lean refutation of that restricted existential proposition.",
+      "motivation": "Garcia's §5 search left the 930-vertex affine base orientation undecided. An avoiding assignment on one of the specified girth-14 bases would give a 13,950-vertex cubic witness to the bound f(6) ≤ 13,950.",
+      "statement": "Write $V=\\operatorname{AGL}(1,31)=(\\mathbb Z/31\\mathbb Z)^\\times\\times\\mathbb Z/31\\mathbb Z$ with multiplication $(x,y)(z,w)=(xz,xw+y)$. For each $a\\in\\{11,17,22,24\\}$ let $t=(-1,0)$, $g_a=(a,1)$ and $S_a=\\{t,g_a,g_a^{-1}\\}$. Let $B_a$ be the simple undirected Cayley graph on $V$ with edges joining $x$ to $xs$ for $s\\in S_a$.\n\nAt each $x\\in V$ choose a distinguished label $\\sigma(x)\\in S_a$ and a bijection $\\tau_x:S_a\\to\\{u,v,w\\}$ with $\\tau_x(\\sigma(x))=u$. Replace $x$ by a disjoint copy of $H_{15}$. For each base edge from $x$ to $xs$, join attachment $\\tau_x(s)$ in the copy at $x$ to attachment $\\tau_{xs}(s^{-1})$ in the copy at $xs$.\n\nIs there an $a\\in\\{11,17,22,24\\}$ and a choice of $\\sigma$ and $(\\tau_x)_{x\\in V}$ for which the resulting graph contains no simple cycle of length exactly $64$?",
+      "title": "Garcia’s 64-cycle avoidance question for four AGL(1,31) bases"
+    },
+    "zh": {
+      "contribution": "命题要求在列出的四个归一化底图中选一个，为它的每个顶点分配接点，使按 H₁₅ 逐顶点替换所得图没有长度恰为 64 的简单圈。",
+      "credit": "Daniel Garcia 在 arXiv:2609.04686v1 第 5 节第 7 页提出取向问题，在第 3 节描述 Geoffrey Exoo 所用的部件。TrureTuring 档案指定四个乘子，其 Lean 定理否证这一限定范围的存在命题。",
+      "motivation": "Garcia 在第 5 节报告，930 顶点仿射底图的取向搜索未得结论。若指定的围长 14 底图有规避取向，就可构造 13,950 顶点的三正则图并得到 f(6) ≤ 13,950。",
+      "statement": "设 $V=\\operatorname{AGL}(1,31)=(\\mathbb Z/31\\mathbb Z)^\\times\\times\\mathbb Z/31\\mathbb Z$，乘法为 $(x,y)(z,w)=(xz,xw+y)$。对每个 $a\\in\\{11,17,22,24\\}$，令 $t=(-1,0)$、$g_a=(a,1)$、$S_a=\\{t,g_a,g_a^{-1}\\}$。令 $B_a$ 为 $V$ 上的无向简单凯莱图，其中 $x$ 与 $xs$ 相连，$s\\in S_a$。\n\n在每个 $x\\in V$ 处选择一个指定标签 $\\sigma(x)\\in S_a$ 和一个双射 $\\tau_x:S_a\\to\\{u,v,w\\}$，满足 $\\tau_x(\\sigma(x))=u$。用 $H_{15}$ 的一份独立副本替换每个 $x$。对底图中从 $x$ 到 $xs$ 的每条边，将 $x$ 处副本的接点 $\\tau_x(s)$ 与 $xs$ 处副本的接点 $\\tau_{xs}(s^{-1})$ 相连。\n\n是否存在 $a\\in\\{11,17,22,24\\}$ 以及上述 $\\sigma$ 和 $(\\tau_x)_{x\\in V}$，使所得图中没有长度恰为 $64$ 的简单圈？",
+      "title": "Garcia 关于 AGL(1,31) 的四个底图的 64 圈规避问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-103048-8253-GarciaAGL31H15Orientation",
+  "review_scope": {
+    "boundary_cases": "The involution is its own reverse label. The other two labels exchange at the opposite endpoint. All local swaps of v and w are admitted. Trivial and repeated-vertex walks are excluded by IsCycle, and cycles of other lengths impose no restriction.",
+    "correspondence": {
+      "conclusion": "There exists one allowed multiplier with one compatible choice of assignments for all base vertices such that every simple cycle in the resulting graph has length different from 64.",
+      "correspondence": "Map an affine pair to its translation and scalar components, label the three right steps by 0, 1 and 2, and map the two H₇ copies and new vertex to 0–6, 7–13 and 14. Conjugating each attachment bijection by those labelings gives the Lean witness and recovers the frozen witness in reverse. Within-copy and external adjacencies agree in both directions, so the bijection on replacement vertices preserves closed simple walks and their lengths.",
+      "definitions": "The affine group is the semidirect product of translations by units acting by multiplication. Right Cayley steps use the involution, the chosen generator and its inverse. The gadget uses two disjoint copies of H₇, a new vertex, and three edges connecting them. Each base edge connects the chosen attachments in its two endpoint copies.",
+      "hypotheses": "The modulus is 31 and the multiplier belongs to {11,17,22,24}. At each vertex, the chosen incident label maps to port u under a bijection from local labels to the three ports.",
+      "reviewer": "site-review-Dq5psda8veXExIYlZknJN2l6t122XsHUR9OUn_KUSjM",
+      "scope": "The registration covers the four labelled bases in the frozen statement. Garcia's closing paragraph identifies the 930-vertex case by order, and the deposit's exact 930-vertex graph was not identified from the archived PDF. Other multipliers, other primes and the unrestricted Erdős–Gyárfás conjecture lie outside this registration.",
+      "source_statement": "Garcia, arXiv:2609.04686v1, §5, page 7, closing paragraph on the 930-vertex AGL(1,31) orientation search. Page 6 specifies the 64-cycle condition. The frozen manuscript specifies the four normalized multipliers from the TrureTuring dossier."
+    },
+    "dependencies": "Garcia's §3, Definition 3.1 and the gadget paragraph on page 4 give the replacement rule and edges. §5, pages 6–7, supplies the avoidance condition and provenance. Appendix A, page 8, justifies the symmetry of v and w. The TrureTuring dossier supplies the four multipliers.",
+    "domains": "Units and translations of ZMod 31, natural multipliers restricted to a four-element set, the three incident labels and ports, fifteen gadget vertices per base vertex, and finite closed walks in the resulting simple graph.",
+    "nonvacuity": "Each allowed base is cubic on 930 vertices. The identity port permutation at every vertex with sigma equal to label zero gives a compatible assignment before imposing the cycle condition.",
+    "preparer": "site-publication-41db41264cd2d69698144210e32b22a65c07e393",
+    "reviewer": "site-review-Dq5psda8veXExIYlZknJN2l6t122XsHUR9OUn_KUSjM",
+    "source_sha256": "86fabaf587d0580fb3d54cad2a7acc7d0256ff10b7f3b3012abd2778fbd2d7df",
+    "target_digest": "f3c9078c4e752038645e37b000238ee818f3300d77607dd45a47a84ad1576352"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Garcia"
+    ],
+    "locator": "§5, p. 7, closing paragraph, the order-930 AGL(1,31) case in the passage beginning “The same search over AGL(1,p)” and ending “We leave them open.” The 64-cycle condition is on p. 6 and the H15 construction is in §3, p. 4.",
+    "path": "README.md",
+    "prior_credit": "Garcia reports the order-930 orientation instance as open in arXiv:2609.04686v1, §5, p. 7, and derives the orientation constraints in §5. TrureTuring’s dossier specifies the four normalized bases. Its Lean declaration ErdosGyarfasGarciaOrientationThirtyOne.result refutes the existential claim for those bases.",
+    "revision": "41db41264cd2d69698144210e32b22a65c07e393",
+    "sha256": "86fabaf587d0580fb3d54cad2a7acc7d0256ff10b7f3b3012abd2778fbd2d7df"
+  },
+  "source_digest": "86fabaf587d0580fb3d54cad2a7acc7d0256ff10b7f3b3012abd2778fbd2d7df",
+  "sources": {
+    "README.md": {
+      "sha256": "86fabaf587d0580fb3d54cad2a7acc7d0256ff10b7f3b3012abd2778fbd2d7df"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.SemidirectProduct\nimport Mathlib.Algebra.Group.Equiv.TypeTags\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Combinatorics.SimpleGraph.Cayley\nimport Mathlib.Tactic\n\n/-!\nThe affine action, generator labels and literal replacement are adapted from\nTrureTuring's `ErdosGyarfasGarciaOrientationBase` (Apache-2.0).\n-/\n\nprivate def garciaAGL31ScalarAut {p : ℕ} (x : (ZMod p)ˣ) : MulAut (Multiplicative (ZMod p)) :=\n  (show ZMod p ≃+ ZMod p from\n    { toFun := fun y => (x : ZMod p) * y\n      invFun := fun y => (↑x⁻¹ : ZMod p) * y\n      left_inv := by intro y; simp [-ZMod.inv_coe_unit]\n      right_inv := by intro y; simp [-ZMod.inv_coe_unit]\n      map_add' := by intro y z; exact mul_add _ _ _ }).toMultiplicative\n\nprivate def garciaAGL31ScalarAction {p : ℕ} : (ZMod p)ˣ →* MulAut (Multiplicative (ZMod p)) where\n  toFun := garciaAGL31ScalarAut\n  map_one' := by ext y; simp [-ZMod.inv_coe_unit, garciaAGL31ScalarAut]\n  map_mul' := by intro x z; ext y; simp [-ZMod.inv_coe_unit, garciaAGL31ScalarAut, mul_assoc]\n\nabbrev GarciaAGL31Affine (p : ℕ) := SemidirectProduct (Multiplicative (ZMod p)) ((ZMod p)ˣ) garciaAGL31ScalarAction\n\nprivate def garciaAGL31Multiplier (p : ℕ) [Fact (Nat.Prime p)] (a : ℕ) : (ZMod p)ˣ :=\n  if h : (a : ZMod p) ≠ 0 then Units.mk0 (a : ZMod p) h else 1\n\n/-- The labels `0`, `1`, `2` denote the right steps `t`, `g`, `g⁻¹`. -/\nprivate def garciaAGL31Generator {p : ℕ} [Fact (Nat.Prime p)] (a : ℕ) (j : Fin 3) : GarciaAGL31Affine p :=\n  if j = 0 then ⟨Multiplicative.ofAdd 0, -1⟩\n  else if j = 1 then ⟨Multiplicative.ofAdd 1, garciaAGL31Multiplier p a⟩\n  else (⟨Multiplicative.ofAdd 1, garciaAGL31Multiplier p a⟩ : GarciaAGL31Affine p)⁻¹\n\nprivate def garciaAGL31InverseType (j : Fin 3) : Fin 3 := if j = 0 then 0 else if j = 1 then 2 else 1\n\n/-- The vertices of `H₇` are numbered `u, v, w, a, b, c, d` from `0` to `6`. -/\nprivate def garciaAGL31H7Edges : List (ℕ × ℕ) :=\n  [(1, 3), (3, 4), (4, 2), (5, 1), (2, 6), (3, 5), (5, 0), (0, 6), (6, 4)]\n\nprivate def garciaAGL31H15Edges : List (ℕ × ℕ) :=\n  garciaAGL31H7Edges ++ garciaAGL31H7Edges.map (fun e => (e.1 + 7, e.2 + 7)) ++\n    [(1, 8), (2, 14), (14, 9)]\n\nprivate def garciaAGL31H15Adj (x y : Fin 15) : Prop :=\n  (x.val, y.val) ∈ garciaAGL31H15Edges ∨ (y.val, x.val) ∈ garciaAGL31H15Edges\n\nprivate instance garciaAGL31DecidableH15Adj : DecidableRel garciaAGL31H15Adj := by\n  intro x y\n  unfold garciaAGL31H15Adj\n  infer_instance\n\nprivate def garciaAGL31H15 : SimpleGraph (Fin 15) where\n  Adj := garciaAGL31H15Adj\n  symm := ⟨fun _ _ h => h.symm⟩\n  loopless := ⟨by decide⟩\n\n/-- The labels `0`, `1`, `2` denote the attachment vertices `u`, `v`, `w`. -/\nprivate def garciaAGL31Port (p : Fin 3) : Fin 15 :=\n  if p = 0 then 14 else if p = 1 then 7 else 0\n\nprivate def garciaAGL31Base {p : ℕ} [Fact (Nat.Prime p)] (a : ℕ) : SimpleGraph (GarciaAGL31Affine p) :=\n  SimpleGraph.mulCayley (Set.range (garciaAGL31Generator a))\n\ndef garciaAGL31Replacement {p : ℕ} [Fact (Nat.Prime p)] (a : ℕ) (tau : GarciaAGL31Affine p → (Fin 3 ≃ Fin 3)) :\n    SimpleGraph (GarciaAGL31Affine p × Fin 15) :=\n  SimpleGraph.fromRel (fun x y =>\n    (x.1 = y.1 ∧ garciaAGL31H15.Adj x.2 y.2) ∨\n    ((garciaAGL31Base a).Adj x.1 y.1 ∧ ∃ j : Fin 3,\n      y.1 = x.1 * garciaAGL31Generator a j ∧ x.2 = garciaAGL31Port (tau x.1 j) ∧\n      y.2 = garciaAGL31Port (tau y.1 (garciaAGL31InverseType j)) ∧\n      x.1 = y.1 * garciaAGL31Generator a (garciaAGL31InverseType j)))\n\nprivate instance garciaAGL31Prime : Fact (Nat.Prime 31) := ⟨by decide⟩\n\n/-- One of the four specified affine bases admits an attachment assignment avoiding 64-cycles. -/\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ, a ∈ ({11, 17, 22, 24} : Finset ℕ) ∧\n  ∃ sigma : GarciaAGL31Affine 31 → Fin 3, ∃ tau : GarciaAGL31Affine 31 → (Fin 3 ≃ Fin 3),\n    (∀ v, tau v (sigma v) = 0) ∧\n    ∀ v : GarciaAGL31Affine 31 × Fin 15, ∀ p : (garciaAGL31Replacement a tau).Walk v v,\n      p.IsCycle → p.length ≠ 64\n",
+    "state": "preparing",
+    "target_digest": "f3c9078c4e752038645e37b000238ee818f3300d77607dd45a47a84ad1576352"
+  },
+  "target_id": "proposition"
+}

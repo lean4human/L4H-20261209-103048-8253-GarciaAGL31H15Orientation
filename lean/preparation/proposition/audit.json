@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero residue is allowed as a translation. The units type excludes zero from the scalar coordinate.",
+      "clause": "affine-group",
+      "conclusion": "The group used by the graph has precisely the affine vertices and group law in the frozen statement.",
+      "definitions": "The Lean pair stores the translation first. Its scalar action sends a translation y to xy for a unit x, so multiplication sends (x,y),(z,w) in manuscript order to (xz,xw+y).",
+      "dependencies": "ZMod supplies modular arithmetic and SemidirectProduct combines the additive translations with the stated scalar action.",
+      "hypotheses": "The private Fact instance certifies that 31 is prime. Scalars are units of ZMod 31, so they are invertible modulo 31.",
+      "nonvacuity": "The identity is the pair with scalar one and translation zero. There are 30 choices of scalar and 31 choices of translation.",
+      "quantifiers": "All base vertices range over the entire affine group at the single fixed modulus 31.",
+      "scope_and_credit": "Garcia names the order-930 affine Cayley base in §5. The explicit coordinates are those of the frozen TrureTuring formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inverse of the label for t is itself, and the inverse labels for g and g inverse exchange. The multiplier definition's zero branch is unreachable here.",
+      "clause": "four-right-cayley-bases",
+      "conclusion": "For the chosen multiplier the base edges are exactly the undirected edges between a vertex and its three right neighbours.",
+      "definitions": "The generator definition sends Fin 3 labels to t, g and g inverse in order. The Cayley definition takes the range of these generators and uses right multiplication.",
+      "dependencies": "The target's multiplier, generator and base definitions implement the dossier's t and g in the group fixed by the first clause.",
+      "hypotheses": "The four specified residues are units modulo 31 and are distinct from 1 and −1. Their generators give three distinct nonidentity steps at every vertex.",
+      "nonvacuity": "Each listed multiplier is admissible and the three distinct right neighbours give cubic bases. Direct enumeration gives 930 vertices and girth 14 for each.",
+      "quantifiers": "The outer existential quantifier chooses a single natural multiplier from the displayed finite set before any attachment choices are made.",
+      "scope_and_credit": "The dossier supplies these four labelled cases. The paper's order-930 locator gives the motivation and carries no claim that these are all girth-14 generating pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a fixed distinguished edge there are two orders for the other two edges at that vertex, and both permutations occur in the domain.",
+      "clause": "local-attachments",
+      "conclusion": "One compatible family records every attachment assignment of the manuscript. In reverse, the labels of any such family define its Lean witness.",
+      "definitions": "Each value of tau is a permutation of three labels. The port numbering sends zero to u, one to v and two to w.",
+      "dependencies": "Garcia's Definition 3.1 gives the local bijection. Appendix A identifies the gadget automorphism exchanging v and w.",
+      "hypotheses": "At a vertex x the chosen incident label sigma(x) must map to zero under tau(x), encoding the designated u-edge.",
+      "nonvacuity": "Taking sigma identically zero and each tau to be the identity permutation satisfies the compatibility equation.",
+      "quantifiers": "For the one chosen base, sigma and tau are functions defined on all base vertices. Compatibility holds at every vertex.",
+      "scope_and_credit": "This encodes Garcia's per-vertex orientation of the gadget. All choices of the order of the other two attachments are represented.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All attachment labels have internal degree two in H₇. The other four labels have internal degree three.",
+      "clause": "h7-edges",
+      "conclusion": "Both orders of each listed pair represent the same undirected edge in the H₁₅ adjacency predicate.",
+      "definitions": "Numbering u, v, w, a, b, c and d from zero to six translates the nine entries in the frozen edge list in their displayed order.",
+      "dependencies": "The gadget paragraph of Garcia §3, page 4, supplies the complete list, and Figure 1 on page 5 illustrates it.",
+      "hypotheses": "The two endpoints of each listed pair are distinct and lie in the seven prescribed vertex indices.",
+      "nonvacuity": "For example, the two incidences of vertex zero are cu and ud, realized by the pairs (5,0) and (0,6).",
+      "quantifiers": "The internal edge list is fixed for each occurrence of H₇ in the two copies used by H₁₅.",
+      "scope_and_credit": "Garcia attributes the gadgets to Exoo. This H₇ is the seven-vertex component of the fixed H₁₅ replacement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The new vertex has two incident edges. The vertices v and w of each H₇ copy gain one incidence each, leaving u_A and u_B at degree two.",
+      "clause": "h15-edges-and-ports",
+      "conclusion": "The edges yield exactly the prescribed fifteen-vertex gadget with attachment triple (z, u_B, u_A).",
+      "definitions": "The first copy uses indices 0–6, the second adds seven, and z is 14. The added pairs encode v_A v_B, w_A z and z w_B. The port function lists 14, 7 and 0.",
+      "dependencies": "Garcia §3, page 4, gives both the three new edges and the attachment triple. The target's port function encodes that triple in order.",
+      "hypotheses": "The two copies have disjoint index ranges and the added vertex belongs to neither range.",
+      "nonvacuity": "The graph has 21 internal edges and three distinct degree-two attachment vertices, as required for a three-port cubic replacement.",
+      "quantifiers": "The same H₁₅ graph and port map are used at every base vertex for every permitted multiplier.",
+      "scope_and_credit": "The registered gadget is the H₁₅ described by Garcia from Exoo's construction, with the attachment naming used in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reversing an external edge swaps the two endpoint labels to their inverses. This preserves the wiring when t is the label as well.",
+      "clause": "literal-replacement",
+      "conclusion": "Under the vertex labeling the generated simple graph has exactly the two classes of edges of the manuscript, internal edges and correctly wired external edges.",
+      "definitions": "Replacement vertices are pairs of a base vertex and a gadget index. An internal edge keeps the first coordinate fixed. An external edge uses a right step and its inverse label at the far endpoint.",
+      "dependencies": "Definition 3.1 and Lemma 3.2 in Garcia §3 specify disjoint copies and the incident-edge wiring. SimpleGraph.fromRel symmetrizes the stated relation and excludes loops.",
+      "hypotheses": "The first-coordinate Cayley adjacency requires distinct base vertices. The endpoint equalities use the same local tau that witnesses compatibility.",
+      "nonvacuity": "Each copy has fifteen vertices and a cubic base gives one external edge at each of the three ports, because tau is a bijection.",
+      "quantifiers": "The replacement includes one copy for every base vertex and an attachment edge for every base adjacency under the chosen local bijections.",
+      "scope_and_credit": "This is Garcia's vertex replacement specialized to the frozen affine bases. The replacement relation encodes adjacency directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated internal vertex or a trivial walk does not pass the simple-cycle condition. A simple cycle of another length satisfies the length inequality.",
+      "clause": "exact-64-cycle-avoidance",
+      "conclusion": "The required witnesses must avoid every simple cycle of exactly 64 edges, preserving the positive existence direction of the question.",
+      "definitions": "Walk.IsCycle is the closed simple cycle condition and Walk.length counts edges. Every undirected simple cycle can be read as such a closed walk.",
+      "dependencies": "The length to exclude is specified on Garcia's page 6, and the order-930 search is left open on page 7. The target evaluates the literal graph directly.",
+      "hypotheses": "The walks are taken in the replacement formed by the same chosen a and tau. The implication tests a walk only when it satisfies IsCycle.",
+      "nonvacuity": "The graph has 13,950 vertices. A simple walk of length 64 is not excluded by cardinality and the upstream disproof constructs one for each compatible assignment.",
+      "quantifiers": "After the existential multiplier and port witnesses, every starting vertex and every closed walk at that vertex are universally quantified.",
+      "scope_and_credit": "Garcia posed the avoidance question. The subsequent TrureTuring result refutes the registered existence claim for the four selected bases.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d59458c7d64d140d1038ebe6ba7fa979c212a0c2ab8aba37b49ae0e6be26fdb1",
+  "repository": "lean4human/L4H-20261209-103048-8253-GarciaAGL31H15Orientation",
+  "reviewer_operation": "site-review-Dq5psda8veXExIYlZknJN2l6t122XsHUR9OUn_KUSjM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript selects the four labelled cases from the TrureTuring dossier and keeps the existence direction of Garcia's orientation question. The Lean clauses cover the affine group, the membership restriction and right Cayley edges, the independent compatible port assignments, every internal and external edge of the replacement, and exact exclusion of simple 64-cycles. The vertex and port encodings are bijections and the adjacency rules agree under them, so transporting the assignment and the cycles gives both directions of correspondence for the registered cases. The paper's order alone does not specify a multiplier or certify a classification of all generating pairs.",
+  "source_digest": "86fabaf587d0580fb3d54cad2a7acc7d0256ff10b7f3b3012abd2778fbd2d7df",
+  "target_id": "proposition"
+}
