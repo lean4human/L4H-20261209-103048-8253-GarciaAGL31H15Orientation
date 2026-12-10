@@ -31,11 +31,11 @@
         "locator": "§5, p. 7, closing paragraph, the order-930 AGL(1,31) case in the passage beginning “The same search over AGL(1,p)” and ending “We leave them open.” The 64-cycle condition is on p. 6 and the H15 construction is in §3, p. 4.",
         "path": "README.md",
         "prior_credit": "Garcia reports the order-930 orientation instance as open in arXiv:2609.04686v1, §5, p. 7, and derives the orientation constraints in §5. TrureTuring’s dossier specifies the four normalized bases. Its Lean declaration ErdosGyarfasGarciaOrientationThirtyOne.result refutes the existential claim for those bases.",
-        "revision": "41db41264cd2d69698144210e32b22a65c07e393",
-        "sha256": "86fabaf587d0580fb3d54cad2a7acc7d0256ff10b7f3b3012abd2778fbd2d7df"
+        "revision": "1d720e24cafb02d1abaf6b241a51602a192e6412",
+        "sha256": "1b7d2dc24562ab0217ea23f12f4b6f33fc0e5e1c0e2caa3fec9b7a9fd2402e92"
       },
       "state": "preparing",
-      "target_digest": "f3c9078c4e752038645e37b000238ee818f3300d77607dd45a47a84ad1576352"
+      "target_digest": "3d72cc08064c001d7ad3cd0c973341acd2aa826d70d84152b79eaadd3f3da45e"
     }
   }
 }
