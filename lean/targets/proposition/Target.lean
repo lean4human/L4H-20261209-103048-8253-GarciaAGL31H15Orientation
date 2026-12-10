@@ -2,7 +2,7 @@ import Mathlib.GroupTheory.SemidirectProduct
 import Mathlib.Algebra.Group.Equiv.TypeTags
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Combinatorics.SimpleGraph.Cayley
-import Mathlib.Tactic
+import Mathlib
 
 /-!
 The affine action, generator labels and literal replacement are adapted from
