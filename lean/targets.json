@@ -24,6 +24,30 @@
           "value": "若这四个围长为 14 的底图中有一个能作出所求接点分配，就能构造一个 13,950 个顶点的三正则图，其中没有长度为 4、8、16、32 或 64 的圈，从而得到 $f(6)\\le 13{,}950$。否证则可排除这四个指定底图上的构造。"
         }
       },
+      "review": {
+        "boundary_cases": "The involution returns through its own label and the two remaining labels are exchanged under inversion. The two non-distinguished attachments can be ordered independently at every vertex. Trivial closed walks are filtered by the simple-cycle predicate.",
+        "correspondence": {
+          "conclusion": "The existential witnesses must give a replacement graph in which every simple cycle has length different from sixty-four.",
+          "correspondence": "The semidirect product acts by multiplying translations by units. Three finite labels record the steps and their inverses. The product with fifteen vertices models the disjoint copies and connects each base edge at both prescribed attachments.",
+          "definitions": "Section Three on page four gives the undirected replacement and the edges and ordered attachments of the fifteen-vertex gadget. The fixed dossier gives the four normalized affine generator sets used in the manuscript.",
+          "hypotheses": "Choose one of the four specified multipliers and at every affine vertex choose a distinguished incident label and a bijection of all three labels with the attachments, sending the distinguished label to the first attachment.",
+          "reviewer": "site-review-uVJxMfGjydLugN1eXKMzyydf8pwPWff45yB4wjBEwnA",
+          "scope": "The frozen statement is the order-930 question for the four normalized bases specified by the dossier. Garcia supplies the open instance and replacement rule. The finite normalization and girth classification are supporting dossier evidence outside the Lean proposition.",
+          "source_statement": "Daniel Garcia leaves the orientation search for the 930-vertex affine Cayley base open in the closing paragraph of Section Five on page seven of the first arXiv version. Page six sets the target cycle length at sixty-four."
+        },
+        "dependencies": "The frozen proposition uses Mathlib’s affine semidirect product and simple graphs with explicit gadget edges. The separate Trureturing result supplies the fixed disproof for the same replacement graph and witness domain.",
+        "domains": "The modulus is thirty-one. Affine vertices consist of a residue translation and a unit multiplier. Step and port labels each range over three elements, and each gadget copy contains fifteen vertices.",
+        "evidence": {
+          "audit_sha256": "7a8ffd5d857cc92a807a2e769cec15b61187818c7d9c529cb2c989496cdca2b5",
+          "owner_pull_request": 2,
+          "proposal_sha256": "adc7929899071e0693562d713351965208d60eb10b6c04832db6745ff328a503"
+        },
+        "nonvacuity": "Each listed multiplier is a nonzero unit, and the three generator labels at a vertex correspond to distinct neighbors. Every local distinguished-label selection admits compatible bijections.",
+        "preparer": "site-publication-1d720e24cafb02d1abaf6b241a51602a192e6412",
+        "reviewer": "site-review-uVJxMfGjydLugN1eXKMzyydf8pwPWff45yB4wjBEwnA",
+        "source_sha256": "1b7d2dc24562ab0217ea23f12f4b6f33fc0e5e1c0e2caa3fec9b7a9fd2402e92",
+        "target_digest": "3d72cc08064c001d7ad3cd0c973341acd2aa826d70d84152b79eaadd3f3da45e"
+      },
       "source": {
         "authors": [
           "Daniel Garcia"
@@ -34,7 +58,7 @@
         "revision": "1d720e24cafb02d1abaf6b241a51602a192e6412",
         "sha256": "1b7d2dc24562ab0217ea23f12f4b6f33fc0e5e1c0e2caa3fec9b7a9fd2402e92"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3d72cc08064c001d7ad3cd0c973341acd2aa826d70d84152b79eaadd3f3da45e"
     }
   }
