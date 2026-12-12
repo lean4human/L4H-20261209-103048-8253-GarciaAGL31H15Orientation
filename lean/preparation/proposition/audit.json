@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Translation zero is allowed and the multiplicative coordinate cannot be zero at modulus thirty-one.",
+      "clause": "affine-group",
+      "conclusion": "The semidirect product gives the same affine vertex set and operation used for right multiplication in the manuscript.",
+      "definitions": "With coordinates displayed as multiplier and translation, the Lean scalar action gives the stated cross term in the translation coordinate of the product.",
+      "dependencies": "The group operation comes from Mathlib’s semidirect product and the explicit scalar action on the additive residue group.",
+      "hypotheses": "The multiplier coordinate is a unit of the residue ring and the translation coordinate can be any residue.",
+      "nonvacuity": "The identity affine map belongs to the vertex domain, which has thirty choices of multiplier and thirty-one choices of translation.",
+      "quantifiers": "Every base vertex ranges over the affine group with modulus fixed to thirty-one in the target.",
+      "scope_and_credit": "The article identifies the affine Cayley family and the fixed dossier specifies the pair coordinates used for this instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fallback unit for a zero residue is outside the allowed set. None of the allowed multipliers equals one or minus one.",
+      "clause": "generator-labels",
+      "conclusion": "The labels enumerate the same symmetric generator set and the inverse-label map fixes zero and interchanges one and two.",
+      "definitions": "The residue-ring units give the involution with translation zero and the positive step with translation one. The third step is the group inverse of the positive step.",
+      "dependencies": "This definition uses inversion and the unit constructor in the already specified affine group over the residue field.",
+      "hypotheses": "Each of the four allowed natural multipliers has nonzero residue modulo thirty-one, so the multiplier conversion yields that unit.",
+      "nonvacuity": "The positive step and its inverse have distinct multipliers for every allowed value, and both differ from the involution.",
+      "quantifiers": "A single multiplier is chosen for the base, then the three label values enumerate its right multiplication steps.",
+      "scope_and_credit": "Garcia reports the order-930 Cayley instance and the fixed Trureturing dossier supplies these four normalized multipliers and steps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reversing a step uses its inverse, and the nonidentity generators prevent loops at every base vertex.",
+      "clause": "base-edges",
+      "conclusion": "The Lean base adjacency gives the three undirected edges from each vertex to its right products by the listed generators.",
+      "definitions": "Mathlib’s multiplicative Cayley graph takes the range of the three generators as its step set.",
+      "dependencies": "The graph uses Mathlib’s Cayley constructor together with the explicit affine generator range in the frozen file.",
+      "hypotheses": "The step set is closed under inverses and consists of three distinct nonidentity elements for every candidate.",
+      "nonvacuity": "Right multiplication is injective in the step argument for a fixed first endpoint, so each vertex has three distinct neighbors.",
+      "quantifiers": "For a fixed multiplier the right-step rule ranges over every affine vertex and all three generator labels.",
+      "scope_and_credit": "The order-930 girth-fourteen context is Garcia’s. This clause fixes the explicit bases recorded in the dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two copy ranges and the new index are disjoint. The endpoint order in an edge pair is immaterial in the symmetric adjacency predicate.",
+      "clause": "gadget",
+      "conclusion": "The three added edges have endpoints one and eight, two and fourteen, and fourteen and nine. The ordered ports are fourteen, seven and zero.",
+      "definitions": "The frozen edge list numbers the first seven vertices from zero to six and the second copy from seven to thirteen. The new vertex is fourteen.",
+      "dependencies": "The proof of looplessness works with the symmetric finite edge relation and does not add a condition on witnesses.",
+      "hypotheses": "The nine seven-vertex edges occur in each copy, with the same offset applied to both endpoints in the second copy.",
+      "nonvacuity": "The three ports are distinct vertices of the constructed graph, and the explicit pair list supplies the internal edges independently of the base.",
+      "quantifiers": "The same fifteen-vertex gadget is used at every base vertex, with the three attachment roles fixed in its definition.",
+      "scope_and_credit": "The nine edges, three additional edges and port order occur in Garcia’s description of Exoo’s gadgets on page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The second and third ports may be exchanged independently at every vertex, consistent with the symmetry described in Appendix A.",
+      "clause": "local-assignment",
+      "conclusion": "The Lean condition represents exactly the requirement that the distinguished incident edge be attached to the first port of the copy.",
+      "definitions": "Finite equivalences on the three labels encode the full bijections to the ports, whose first port is represented by zero.",
+      "dependencies": "The local maps use finite equivalences and the attachment numbering defined in the frozen gadget.",
+      "hypotheses": "The local equivalence must send the chosen incident label to port zero. Its other two images are free subject to bijectivity.",
+      "nonvacuity": "A compatible local equivalence can be formed for any chosen distinguished label by sending it to zero and bijecting the other two labels with the remaining ports.",
+      "quantifiers": "The witness consists of a distinguished-label function and a family of equivalences on all affine vertices. Compatibility is required at every vertex.",
+      "scope_and_credit": "Garcia’s Definition Three point One supplies the attachment bijection and Appendix A explains the choice of the first port.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reversing an external edge exchanges the local endpoints and their step labels. The same undirected edge is obtained in either direction.",
+      "clause": "replacement-edges",
+      "conclusion": "The endpoint at the right product uses the inverse generator label, giving the one required link between the assigned ports.",
+      "definitions": "A replacement vertex is a pair consisting of a base vertex and a gadget index. The internal relation uses the gadget graph when the base coordinates agree.",
+      "dependencies": "Mathlib’s simple graph constructor symmetrizes the explicit relation and uses the base Cayley graph and the frozen gadget adjacency.",
+      "hypotheses": "For an external edge, the two base coordinates must be adjacent and each gadget endpoint is chosen by its own local port map.",
+      "nonvacuity": "Every base vertex indexes a full copy, and every base edge obtains its two port indices from the supplied bijections.",
+      "quantifiers": "Each copy is indexed by an affine vertex, and the external edge relation considers every base edge and its local generator label.",
+      "scope_and_credit": "Garcia’s Definition Three point One specifies the replacement by a copy and attachment of former incident edges by a bijection.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cycle condition applies to every copy and every cross-copy cycle. It allows lengths other than sixty-four and excludes trivial closed walks from the test.",
+      "clause": "avoidance",
+      "conclusion": "The positive proposition requires that no simple cycle in the literal replacement have length exactly sixty-four.",
+      "definitions": "A simple cycle is represented by a closed walk satisfying Mathlib’s cycle predicate. Its length is the number of edges in that walk.",
+      "dependencies": "The conclusion uses only the frozen replacement graph and Mathlib’s walk and cycle definitions. The upstream refutation is a separate declaration.",
+      "hypotheses": "The chosen multiplier belongs to the four-element set and the local port-zero compatibility condition applies throughout the base graph.",
+      "nonvacuity": "The finite witness domain and local compatibility requirements allow assignments before the independent cycle-avoidance obligation is imposed.",
+      "quantifiers": "The multiplier, distinguished-label function and family of bijections are existential. The starting vertex and its closed walk are universal after those choices.",
+      "scope_and_credit": "Garcia’s page-six discussion gives the target length and the page-seven closing paragraph leaves the order-930 case open. Trureturing provides the later refutation of the four-base proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "adc7929899071e0693562d713351965208d60eb10b6c04832db6745ff328a503",
+  "repository": "lean4human/L4H-20261209-103048-8253-GarciaAGL31H15Orientation",
+  "reviewer_operation": "site-review-uVJxMfGjydLugN1eXKMzyydf8pwPWff45yB4wjBEwnA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Garcia’s closing paragraph and the page-six avoidance criterion fix the order-930 orientation question. The fixed dossier supplies the four normalized generator sets. The audited clauses cover the base group and adjacency, exact gadget edges and ports, all local witnesses, both endpoints of each replacement edge, and the universal simple-cycle condition within the existential question.",
+  "source_digest": "1b7d2dc24562ab0217ea23f12f4b6f33fc0e5e1c0e2caa3fec9b7a9fd2402e92",
+  "target_id": "proposition"
+}

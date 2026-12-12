@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $V=\\operatorname{AGL}(1,31)=(\\mathbb Z/31\\mathbb Z)^\\times\\times\\mathbb Z/31\\mathbb Z$ with multiplication $(x,y)(z,w)=(xz,xw+y)$.",
+      "id": "affine-group",
+      "lean_fragment": "private def garciaAGL31ScalarAut {p : ℕ} (x : (ZMod p)ˣ) : MulAut (Multiplicative (ZMod p)) :=\n  (show ZMod p ≃+ ZMod p from\n    { toFun := fun y => (x : ZMod p) * y\n      invFun := fun y => (↑x⁻¹ : ZMod p) * y\n      left_inv := by intro y; simp [-ZMod.inv_coe_unit]\n      right_inv := by intro y; simp [-ZMod.inv_coe_unit]\n      map_add' := by intro y z; exact mul_add _ _ _ }).toMultiplicative\n\nprivate def garciaAGL31ScalarAction {p : ℕ} : (ZMod p)ˣ →* MulAut (Multiplicative (ZMod p)) where\n  toFun := garciaAGL31ScalarAut\n  map_one' := by ext y; simp [-ZMod.inv_coe_unit, garciaAGL31ScalarAut]\n  map_mul' := by intro x z; ext y; simp [-ZMod.inv_coe_unit, garciaAGL31ScalarAut, mul_assoc]\n\nabbrev GarciaAGL31Affine (p : ℕ) := SemidirectProduct (Multiplicative (ZMod p)) ((ZMod p)ˣ) garciaAGL31ScalarAction",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $a\\in\\{11,17,22,24\\}$ let $t=(-1,0)$, $g_a=(a,1)$ and $S_a=\\{t,g_a,g_a^{-1}\\}$.",
+      "id": "generator-labels",
+      "lean_fragment": "private def garciaAGL31Multiplier (p : ℕ) [Fact (Nat.Prime p)] (a : ℕ) : (ZMod p)ˣ :=\n  if h : (a : ZMod p) ≠ 0 then Units.mk0 (a : ZMod p) h else 1\n\n/-- The labels `0`, `1`, `2` denote the right steps `t`, `g`, `g⁻¹`. -/\nprivate def garciaAGL31Generator {p : ℕ} [Fact (Nat.Prime p)] (a : ℕ) (j : Fin 3) : GarciaAGL31Affine p :=\n  if j = 0 then ⟨Multiplicative.ofAdd 0, -1⟩\n  else if j = 1 then ⟨Multiplicative.ofAdd 1, garciaAGL31Multiplier p a⟩\n  else (⟨Multiplicative.ofAdd 1, garciaAGL31Multiplier p a⟩ : GarciaAGL31Affine p)⁻¹\n\nprivate def garciaAGL31InverseType (j : Fin 3) : Fin 3 := if j = 0 then 0 else if j = 1 then 2 else 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B_a$ be the simple undirected Cayley graph on $V$ with edges joining $x$ to $xs$ for $s\\in S_a$.",
+      "id": "base-edges",
+      "lean_fragment": "private def garciaAGL31Base {p : ℕ} [Fact (Nat.Prime p)] (a : ℕ) : SimpleGraph (GarciaAGL31Affine p) :=\n  SimpleGraph.mulCayley (Set.range (garciaAGL31Generator a))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The gadget $H_7$ has vertices $u,v,w,a,b,c,d$ and edges $va,ab,bw,cv,wd,ac,cu,ud,db$, where a pair of letters denotes an undirected edge. Form $H_{15}$ from two copies $A,B$ of $H_7$ and a new vertex $z$ by adding the three edges $v_Av_B,w_Az,zw_B$. Its attachment vertices $(u,v,w)$ are $(z,u_B,u_A)$.",
+      "id": "gadget",
+      "lean_fragment": "/-- The vertices of `H₇` are numbered `u, v, w, a, b, c, d` from `0` to `6`. -/\nprivate def garciaAGL31H7Edges : List (ℕ × ℕ) :=\n  [(1, 3), (3, 4), (4, 2), (5, 1), (2, 6), (3, 5), (5, 0), (0, 6), (6, 4)]\n\nprivate def garciaAGL31H15Edges : List (ℕ × ℕ) :=\n  garciaAGL31H7Edges ++ garciaAGL31H7Edges.map (fun e => (e.1 + 7, e.2 + 7)) ++\n    [(1, 8), (2, 14), (14, 9)]\n\nprivate def garciaAGL31H15Adj (x y : Fin 15) : Prop :=\n  (x.val, y.val) ∈ garciaAGL31H15Edges ∨ (y.val, x.val) ∈ garciaAGL31H15Edges\n\nprivate instance garciaAGL31DecidableH15Adj : DecidableRel garciaAGL31H15Adj := by\n  intro x y\n  unfold garciaAGL31H15Adj\n  infer_instance\n\nprivate def garciaAGL31H15 : SimpleGraph (Fin 15) where\n  Adj := garciaAGL31H15Adj\n  symm := ⟨fun _ _ h => h.symm⟩\n  loopless := ⟨by decide⟩\n\n/-- The labels `0`, `1`, `2` denote the attachment vertices `u`, `v`, `w`. -/\nprivate def garciaAGL31Port (p : Fin 3) : Fin 15 :=\n  if p = 0 then 14 else if p = 1 then 7 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each $x\\in V$ choose a distinguished label $\\sigma(x)\\in S_a$ and a bijection $\\tau_x:S_a\\to\\{u,v,w\\}$ with $\\tau_x(\\sigma(x))=u$.",
+      "id": "local-assignment",
+      "lean_fragment": "  ∃ sigma : GarciaAGL31Affine 31 → Fin 3, ∃ tau : GarciaAGL31Affine 31 → (Fin 3 ≃ Fin 3),\n    (∀ v, tau v (sigma v) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Replace $x$ by a disjoint copy of $H_{15}$. For each base edge from $x$ to $xs$, join attachment $\\tau_x(s)$ in the copy at $x$ to attachment $\\tau_{xs}(s^{-1})$ in the copy at $xs$.",
+      "id": "replacement-edges",
+      "lean_fragment": "def garciaAGL31Replacement {p : ℕ} [Fact (Nat.Prime p)] (a : ℕ) (tau : GarciaAGL31Affine p → (Fin 3 ≃ Fin 3)) :\n    SimpleGraph (GarciaAGL31Affine p × Fin 15) :=\n  SimpleGraph.fromRel (fun x y =>\n    (x.1 = y.1 ∧ garciaAGL31H15.Adj x.2 y.2) ∨\n    ((garciaAGL31Base a).Adj x.1 y.1 ∧ ∃ j : Fin 3,\n      y.1 = x.1 * garciaAGL31Generator a j ∧ x.2 = garciaAGL31Port (tau x.1 j) ∧\n      y.2 = garciaAGL31Port (tau y.1 (garciaAGL31InverseType j)) ∧\n      x.1 = y.1 * garciaAGL31Generator a (garciaAGL31InverseType j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there an $a\\in\\{11,17,22,24\\}$ and a choice of $\\sigma$ and $(\\tau_x)_{x\\in V}$ for which the resulting graph contains no simple cycle of length exactly $64$?",
+      "id": "avoidance",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ a : ℕ, a ∈ ({11, 17, 22, 24} : Finset ℕ) ∧\n  ∃ sigma : GarciaAGL31Affine 31 → Fin 3, ∃ tau : GarciaAGL31Affine 31 → (Fin 3 ≃ Fin 3),\n    (∀ v, tau v (sigma v) = 0) ∧\n    ∀ v : GarciaAGL31Affine 31 × Fin 15, ∀ p : (garciaAGL31Replacement a tau).Walk v v,\n      p.IsCycle → p.length ≠ 64",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1d720e24cafb02d1abaf6b241a51602a192e6412",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks whether any of four explicit affine Cayley bases admits a choice of attachments at every vertex such that the replacement graph has no simple cycle of length sixty-four.",
+      "credit": "Daniel Garcia posed the order 930 orientation problem and specified the replacement gadget using Geoffrey Exoo’s construction. The Trureturing dossier supplies the normalized generators and the Trureturing team formalized the refutation for those four bases.",
+      "motivation": "Garcia left the attachment search for the affine Cayley base of order 930 open. An avoiding assignment on a base of girth fourteen would give a cubic graph on 13,950 vertices with no cycles of lengths four, eight, sixteen, thirty-two or sixty-four.",
+      "statement": "Write $V=\\operatorname{AGL}(1,31)=(\\mathbb Z/31\\mathbb Z)^\\times\\times\\mathbb Z/31\\mathbb Z$ with multiplication $(x,y)(z,w)=(xz,xw+y)$. For each $a\\in\\{11,17,22,24\\}$ let $t=(-1,0)$, $g_a=(a,1)$ and $S_a=\\{t,g_a,g_a^{-1}\\}$. Let $B_a$ be the simple undirected Cayley graph on $V$ with edges joining $x$ to $xs$ for $s\\in S_a$.\n\nAt each $x\\in V$ choose a distinguished label $\\sigma(x)\\in S_a$ and a bijection $\\tau_x:S_a\\to\\{u,v,w\\}$ with $\\tau_x(\\sigma(x))=u$. Replace $x$ by a disjoint copy of $H_{15}$. For each base edge from $x$ to $xs$, join attachment $\\tau_x(s)$ in the copy at $x$ to attachment $\\tau_{xs}(s^{-1})$ in the copy at $xs$.\n\nIs there an $a\\in\\{11,17,22,24\\}$ and a choice of $\\sigma$ and $(\\tau_x)_{x\\in V}$ for which the resulting graph contains no simple cycle of length exactly $64$?",
+      "title": "Garcia’s 64-cycle avoidance question for four AGL(1,31) bases"
+    },
+    "zh": {
+      "contribution": "命题询问四个明确给定的仿射凯莱底图中，是否有一个能在每个顶点选择接点分配，使替换图没有长度恰好为六十四的简单圈。",
+      "credit": "Daniel Garcia 提出九百三十顶点的取向问题，并根据 Geoffrey Exoo 的构造说明替换部件。Trureturing 档案给出归一化生成元，Trureturing 团队完成这四个底图的形式化否证。",
+      "motivation": "Garcia 将九百三十顶点的仿射凯莱图的接点搜索列为未决问题。若在围长为十四的底图上找到所求分配，就能构造一万三千九百五十个顶点的三正则图，并排除长度为四、八、十六、三十二和六十四的圈。",
+      "statement": "设 $V=\\operatorname{AGL}(1,31)=(\\mathbb Z/31\\mathbb Z)^\\times\\times\\mathbb Z/31\\mathbb Z$，乘法为 $(x,y)(z,w)=(xz,xw+y)$。对每个 $a\\in\\{11,17,22,24\\}$，令 $t=(-1,0)$、$g_a=(a,1)$、$S_a=\\{t,g_a,g_a^{-1}\\}$。令 $B_a$ 为 $V$ 上的无向简单凯莱图，其中 $x$ 与 $xs$ 相连，$s\\in S_a$。\n\n在每个 $x\\in V$ 处选择一个指定标签 $\\sigma(x)\\in S_a$ 和一个双射 $\\tau_x:S_a\\to\\{u,v,w\\}$，满足 $\\tau_x(\\sigma(x))=u$。用 $H_{15}$ 的一份独立副本替换每个 $x$。对底图中从 $x$ 到 $xs$ 的每条边，将 $x$ 处副本的接点 $\\tau_x(s)$ 与 $xs$ 处副本的接点 $\\tau_{xs}(s^{-1})$ 相连。\n\n是否存在 $a\\in\\{11,17,22,24\\}$ 以及上述 $\\sigma$ 和 $(\\tau_x)_{x\\in V}$，使所得图中没有长度恰为 $64$ 的简单圈？",
+      "title": "Garcia 关于 AGL(1,31) 的四个底图的 64 圈规避问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-103048-8253-GarciaAGL31H15Orientation",
+  "review_scope": {
+    "boundary_cases": "The involution returns through its own label and the two remaining labels are exchanged under inversion. The two non-distinguished attachments can be ordered independently at every vertex. Trivial closed walks are filtered by the simple-cycle predicate.",
+    "correspondence": {
+      "conclusion": "The existential witnesses must give a replacement graph in which every simple cycle has length different from sixty-four.",
+      "correspondence": "The semidirect product acts by multiplying translations by units. Three finite labels record the steps and their inverses. The product with fifteen vertices models the disjoint copies and connects each base edge at both prescribed attachments.",
+      "definitions": "Section Three on page four gives the undirected replacement and the edges and ordered attachments of the fifteen-vertex gadget. The fixed dossier gives the four normalized affine generator sets used in the manuscript.",
+      "hypotheses": "Choose one of the four specified multipliers and at every affine vertex choose a distinguished incident label and a bijection of all three labels with the attachments, sending the distinguished label to the first attachment.",
+      "reviewer": "site-review-uVJxMfGjydLugN1eXKMzyydf8pwPWff45yB4wjBEwnA",
+      "scope": "The frozen statement is the order-930 question for the four normalized bases specified by the dossier. Garcia supplies the open instance and replacement rule. The finite normalization and girth classification are supporting dossier evidence outside the Lean proposition.",
+      "source_statement": "Daniel Garcia leaves the orientation search for the 930-vertex affine Cayley base open in the closing paragraph of Section Five on page seven of the first arXiv version. Page six sets the target cycle length at sixty-four."
+    },
+    "dependencies": "The frozen proposition uses Mathlib’s affine semidirect product and simple graphs with explicit gadget edges. The separate Trureturing result supplies the fixed disproof for the same replacement graph and witness domain.",
+    "domains": "The modulus is thirty-one. Affine vertices consist of a residue translation and a unit multiplier. Step and port labels each range over three elements, and each gadget copy contains fifteen vertices.",
+    "nonvacuity": "Each listed multiplier is a nonzero unit, and the three generator labels at a vertex correspond to distinct neighbors. Every local distinguished-label selection admits compatible bijections.",
+    "preparer": "site-publication-1d720e24cafb02d1abaf6b241a51602a192e6412",
+    "reviewer": "site-review-uVJxMfGjydLugN1eXKMzyydf8pwPWff45yB4wjBEwnA",
+    "source_sha256": "1b7d2dc24562ab0217ea23f12f4b6f33fc0e5e1c0e2caa3fec9b7a9fd2402e92",
+    "target_digest": "3d72cc08064c001d7ad3cd0c973341acd2aa826d70d84152b79eaadd3f3da45e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Garcia"
+    ],
+    "locator": "§5, p. 7, closing paragraph, the order-930 AGL(1,31) case in the passage beginning “The same search over AGL(1,p)” and ending “We leave them open.” The 64-cycle condition is on p. 6 and the H15 construction is in §3, p. 4.",
+    "path": "README.md",
+    "prior_credit": "Garcia reports the order-930 orientation instance as open in arXiv:2609.04686v1, §5, p. 7, and derives the orientation constraints in §5. TrureTuring’s dossier specifies the four normalized bases. Its Lean declaration ErdosGyarfasGarciaOrientationThirtyOne.result refutes the existential claim for those bases.",
+    "revision": "1d720e24cafb02d1abaf6b241a51602a192e6412",
+    "sha256": "1b7d2dc24562ab0217ea23f12f4b6f33fc0e5e1c0e2caa3fec9b7a9fd2402e92"
+  },
+  "source_digest": "1b7d2dc24562ab0217ea23f12f4b6f33fc0e5e1c0e2caa3fec9b7a9fd2402e92",
+  "sources": {
+    "README.md": {
+      "sha256": "1b7d2dc24562ab0217ea23f12f4b6f33fc0e5e1c0e2caa3fec9b7a9fd2402e92"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.SemidirectProduct\nimport Mathlib.Algebra.Group.Equiv.TypeTags\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Combinatorics.SimpleGraph.Cayley\nimport Mathlib\n\n/-!\nThe affine action, generator labels and literal replacement are adapted from\nTrureTuring's `ErdosGyarfasGarciaOrientationBase` (Apache-2.0).\n-/\n\nprivate def garciaAGL31ScalarAut {p : ℕ} (x : (ZMod p)ˣ) : MulAut (Multiplicative (ZMod p)) :=\n  (show ZMod p ≃+ ZMod p from\n    { toFun := fun y => (x : ZMod p) * y\n      invFun := fun y => (↑x⁻¹ : ZMod p) * y\n      left_inv := by intro y; simp [-ZMod.inv_coe_unit]\n      right_inv := by intro y; simp [-ZMod.inv_coe_unit]\n      map_add' := by intro y z; exact mul_add _ _ _ }).toMultiplicative\n\nprivate def garciaAGL31ScalarAction {p : ℕ} : (ZMod p)ˣ →* MulAut (Multiplicative (ZMod p)) where\n  toFun := garciaAGL31ScalarAut\n  map_one' := by ext y; simp [-ZMod.inv_coe_unit, garciaAGL31ScalarAut]\n  map_mul' := by intro x z; ext y; simp [-ZMod.inv_coe_unit, garciaAGL31ScalarAut, mul_assoc]\n\nabbrev GarciaAGL31Affine (p : ℕ) := SemidirectProduct (Multiplicative (ZMod p)) ((ZMod p)ˣ) garciaAGL31ScalarAction\n\nprivate def garciaAGL31Multiplier (p : ℕ) [Fact (Nat.Prime p)] (a : ℕ) : (ZMod p)ˣ :=\n  if h : (a : ZMod p) ≠ 0 then Units.mk0 (a : ZMod p) h else 1\n\n/-- The labels `0`, `1`, `2` denote the right steps `t`, `g`, `g⁻¹`. -/\nprivate def garciaAGL31Generator {p : ℕ} [Fact (Nat.Prime p)] (a : ℕ) (j : Fin 3) : GarciaAGL31Affine p :=\n  if j = 0 then ⟨Multiplicative.ofAdd 0, -1⟩\n  else if j = 1 then ⟨Multiplicative.ofAdd 1, garciaAGL31Multiplier p a⟩\n  else (⟨Multiplicative.ofAdd 1, garciaAGL31Multiplier p a⟩ : GarciaAGL31Affine p)⁻¹\n\nprivate def garciaAGL31InverseType (j : Fin 3) : Fin 3 := if j = 0 then 0 else if j = 1 then 2 else 1\n\n/-- The vertices of `H₇` are numbered `u, v, w, a, b, c, d` from `0` to `6`. -/\nprivate def garciaAGL31H7Edges : List (ℕ × ℕ) :=\n  [(1, 3), (3, 4), (4, 2), (5, 1), (2, 6), (3, 5), (5, 0), (0, 6), (6, 4)]\n\nprivate def garciaAGL31H15Edges : List (ℕ × ℕ) :=\n  garciaAGL31H7Edges ++ garciaAGL31H7Edges.map (fun e => (e.1 + 7, e.2 + 7)) ++\n    [(1, 8), (2, 14), (14, 9)]\n\nprivate def garciaAGL31H15Adj (x y : Fin 15) : Prop :=\n  (x.val, y.val) ∈ garciaAGL31H15Edges ∨ (y.val, x.val) ∈ garciaAGL31H15Edges\n\nprivate instance garciaAGL31DecidableH15Adj : DecidableRel garciaAGL31H15Adj := by\n  intro x y\n  unfold garciaAGL31H15Adj\n  infer_instance\n\nprivate def garciaAGL31H15 : SimpleGraph (Fin 15) where\n  Adj := garciaAGL31H15Adj\n  symm := ⟨fun _ _ h => h.symm⟩\n  loopless := ⟨by decide⟩\n\n/-- The labels `0`, `1`, `2` denote the attachment vertices `u`, `v`, `w`. -/\nprivate def garciaAGL31Port (p : Fin 3) : Fin 15 :=\n  if p = 0 then 14 else if p = 1 then 7 else 0\n\nprivate def garciaAGL31Base {p : ℕ} [Fact (Nat.Prime p)] (a : ℕ) : SimpleGraph (GarciaAGL31Affine p) :=\n  SimpleGraph.mulCayley (Set.range (garciaAGL31Generator a))\n\ndef garciaAGL31Replacement {p : ℕ} [Fact (Nat.Prime p)] (a : ℕ) (tau : GarciaAGL31Affine p → (Fin 3 ≃ Fin 3)) :\n    SimpleGraph (GarciaAGL31Affine p × Fin 15) :=\n  SimpleGraph.fromRel (fun x y =>\n    (x.1 = y.1 ∧ garciaAGL31H15.Adj x.2 y.2) ∨\n    ((garciaAGL31Base a).Adj x.1 y.1 ∧ ∃ j : Fin 3,\n      y.1 = x.1 * garciaAGL31Generator a j ∧ x.2 = garciaAGL31Port (tau x.1 j) ∧\n      y.2 = garciaAGL31Port (tau y.1 (garciaAGL31InverseType j)) ∧\n      x.1 = y.1 * garciaAGL31Generator a (garciaAGL31InverseType j)))\n\nprivate instance garciaAGL31Prime : Fact (Nat.Prime 31) := ⟨by decide⟩\n\n/-- One of the four specified affine bases admits an attachment assignment avoiding 64-cycles. -/\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ, a ∈ ({11, 17, 22, 24} : Finset ℕ) ∧\n  ∃ sigma : GarciaAGL31Affine 31 → Fin 3, ∃ tau : GarciaAGL31Affine 31 → (Fin 3 ≃ Fin 3),\n    (∀ v, tau v (sigma v) = 0) ∧\n    ∀ v : GarciaAGL31Affine 31 × Fin 15, ∀ p : (garciaAGL31Replacement a tau).Walk v v,\n      p.IsCycle → p.length ≠ 64\n",
+    "state": "preparing",
+    "target_digest": "3d72cc08064c001d7ad3cd0c973341acd2aa826d70d84152b79eaadd3f3da45e"
+  },
+  "target_id": "proposition"
+}
